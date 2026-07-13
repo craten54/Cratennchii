@@ -13,9 +13,17 @@ interface CapabilityItem {
 const CYLAB_ITEM: CapabilityItem = {
   title: "CyLab Academy Training Profile",
   link: "https://learn.cylabacademy.org/profile",
-  description: "Intense skill acquisition in cybersecurity defense, offensive systems, and server management pipelines (grinding continuously from 2024 - 2026).",
+  description: "Intense skill acquisition in cybersecurity defense, offensive systems, and server management pipelines.",
   tags: ["CyLab Academy", "Security Grinding", "Network Probes"],
   icon: FiLock,
+};
+
+const Community_Moderation: CapabilityItem = {
+  title: "Community Moderation & Management",
+  link: "https://www.youtube.com/@StanFredheric",
+  description: "Active moderator for high-traffic digital communities, setting safety guidelines and building interaction policies.",
+  tags: ["Moderation", "Community Management", "Rules Enforcement"],
+  icon: FiUsers,
 };
 
 const CAPABILITIES_BY_YEAR: Record<string, CapabilityItem[]> = {
@@ -27,18 +35,15 @@ const CAPABILITIES_BY_YEAR: Record<string, CapabilityItem[]> = {
       tags: ["Cybersecurity", "CTF Challenges", "Infosec"],
       icon: FiShield,
     },
-    {
-      title: "Community Moderation & Management",
-      description: "Active moderator for high-traffic digital communities, setting safety guidelines and building interaction policies.",
-      tags: ["Moderation", "Community Management", "Rules Enforcement"],
-      icon: FiUsers,
-    }
+    {...Community_Moderation}
   ],
   "2025": [
-    { ...CYLAB_ITEM }
+    { ...CYLAB_ITEM },
+    {...Community_Moderation}
   ],
   "2026": [
     { ...CYLAB_ITEM, status: "onprogress" },
+    { ...Community_Moderation, status: "active" },
     {
       title: "Digital Asset & Event Logistics",
       description: "Orchestrated digital asset logistics, physical community pipelines, cross-border pre-order systems, and scaled operational workflows.",
