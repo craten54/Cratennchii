@@ -35,11 +35,17 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{
             __html: `
               (function() {
+                var theme = 'dark';
                 try {
-                  var saved = localStorage.getItem('theme') || 'dark';
-                  document.documentElement.classList.remove('dark', 'light');
-                  document.documentElement.classList.add(saved);
-                } catch(e) {}
+                  var saved = localStorage.getItem('theme');
+                  if (saved === 'dark' || saved === 'light') {
+                    theme = saved;
+                  }
+                } catch (e) {
+                  console.warn('Theme bootstrap: unable to read localStorage, using default.', e);
+                }
+                document.documentElement.classList.remove('dark', 'light');
+                document.documentElement.classList.add(theme);
               })()
             `,
           }}

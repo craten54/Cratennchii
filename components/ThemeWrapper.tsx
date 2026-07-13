@@ -6,16 +6,17 @@ import { usePathname } from "next/navigation";
 import { FiSun, FiMoon } from "react-icons/fi";
 import CyberParticleField from "./CyberParticleField";
 import ThemeTransitionOverlay from "./ThemeTransitionOverlay";
+import { DEFAULT_THEME, readStoredTheme, writeStoredTheme, type Theme } from "@/lib/theme";
 
 export default function ThemeWrapper({ children }: { children: React.ReactNode }) {
-  const [theme, setTheme] = useState<"dark" | "light">("dark");
+  const [theme, setTheme] = useState<Theme>(DEFAULT_THEME);
   const [isTransitioning, setIsTransitioning] = useState(false);
-  const [targetTheme, setTargetTheme] = useState<"dark" | "light">("dark");
+  const [targetTheme, setTargetTheme] = useState<Theme>(DEFAULT_THEME);
   const [clickPos, setClickPos] = useState<{ x: number; y: number } | null>(null);
   const pathname = usePathname();
 
   useEffect(() => {
-    const saved = localStorage.getItem("theme") as "dark" | "light";
+    const saved = readStoredTheme();
     if (saved) {
       setTimeout(() => {
         setTheme(saved);
@@ -65,7 +66,7 @@ export default function ThemeWrapper({ children }: { children: React.ReactNode }
   const handleMidpoint = () => {
     document.documentElement.classList.remove("dark", "light");
     document.documentElement.classList.add(targetTheme);
-    localStorage.setItem("theme", targetTheme);
+    writeStoredTheme(targetTheme);
     setTheme(targetTheme);
   };
 
