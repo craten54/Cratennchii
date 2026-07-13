@@ -135,6 +135,16 @@ export default function ThemeWrapper({ children }: { children: React.ReactNode }
                 {"// CAPABILITIES"}
               </Link>
               <Link 
+                href="/credentials" 
+                className={`transition-all rounded-full px-3.5 py-1.5 uppercase ${
+                  pathname === "/credentials" 
+                    ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-semibold border border-emerald-500/15" 
+                    : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-900/60"
+                }`}
+              >
+                {"// CREDENTIALS"}
+              </Link>
+              <Link 
                 href="/techstack" 
                 className={`transition-all rounded-full px-3.5 py-1.5 uppercase ${
                   pathname === "/techstack" 
@@ -143,6 +153,16 @@ export default function ThemeWrapper({ children }: { children: React.ReactNode }
                 }`}
               >
                 {"// TECH_STACK"}
+              </Link>
+              <Link 
+                href="/contact" 
+                className={`transition-all rounded-full px-3.5 py-1.5 uppercase ${
+                  pathname === "/contact" 
+                    ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-semibold border border-emerald-500/15" 
+                    : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-900/60"
+                }`}
+              >
+                {"// CONTACT"}
               </Link>
             </nav>
 

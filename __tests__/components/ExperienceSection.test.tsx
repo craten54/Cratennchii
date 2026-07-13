@@ -59,7 +59,7 @@ describe("ExperienceSection", () => {
   it("renders tags for an item", () => {
     render(<ExperienceSection />);
     const link = screen
-      .getByRole("heading", { name: /Community Moderation & Management/ })
+      .getAllByRole("heading", { name: /Community Moderation & Management/ })[0]
       .closest("a") as HTMLElement;
     for (const tag of ["Moderation", "Community Management", "Rules Enforcement"]) {
       expect(within(link).getByText(tag)).toBeInTheDocument();
