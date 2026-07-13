@@ -2,6 +2,8 @@
 
 import React, { useState, useEffect, useRef } from "react";
 
+import { getTimestamp, createId } from "@/lib/utils";
+
 interface TerminalLog {
   id: string;
   time: string;
@@ -17,8 +19,7 @@ export default function TerminalConsole() {
 
   useEffect(() => {
     if (logs.length === 0) {
-      const now = new Date();
-      const timeStr = now.toTimeString().split(" ")[0];
+      const timeStr = getTimestamp();
       setLogs([
         { id: "init-1", time: timeStr, category: "info", message: "System core trace initialized successfully." },
         { id: "init-2", time: timeStr, category: "info", message: "Type 'help' to fetch active environment command console." }
@@ -42,8 +43,7 @@ export default function TerminalConsole() {
       }
     }, 50);
 
-    const now = new Date();
-    const timeStr = now.toTimeString().split(" ")[0];
+    const timeStr = getTimestamp();
 
     const args = trimmed.split(" ");
     const commandName = args[0].toLowerCase();
@@ -53,7 +53,7 @@ export default function TerminalConsole() {
         setLogs((prev) => [
           ...prev,
           {
-            id: Math.random().toString(),
+            id: createId(),
             time: timeStr,
             category: "critical",
             message: "⚠️ PROCESS_LOCKED: Gacha spin is already in progress!"
@@ -69,7 +69,7 @@ export default function TerminalConsole() {
       const intervalTime = 150; // ms
 
       const inputLog: TerminalLog = {
-        id: Math.random().toString(),
+        id: createId(),
         time: timeStr,
         category: "info",
         message: `visitor@stan-os:~$ ${trimmed}`
@@ -79,7 +79,7 @@ export default function TerminalConsole() {
         ...prev,
         inputLog,
         {
-          id: Math.random().toString(),
+          id: createId(),
           time: timeStr,
           category: "info",
           message: "🪙 Inserting credit... Initializing Slot Machine..."
@@ -99,7 +99,7 @@ export default function TerminalConsole() {
             ...withoutLast,
             {
               id: "spinning-gacha",
-              time: new Date().toTimeString().split(" ")[0],
+              time: getTimestamp(),
               category: "info",
               message: `🎰 SPINNING: [ ${sym1} ] [ ${sym2} ] [ ${sym3} ]`
             }
@@ -141,8 +141,8 @@ export default function TerminalConsole() {
             return [
               ...withoutLast,
               {
-                id: Math.random().toString(),
-                time: new Date().toTimeString().split(" ")[0],
+                id: createId(),
+                time: getTimestamp(),
                 category: winCategory,
                 message: winMessage
               }
@@ -162,7 +162,7 @@ export default function TerminalConsole() {
     }
 
     const inputLog: TerminalLog = {
-      id: Math.random().toString(),
+      id: createId(),
       time: timeStr,
       category: "info",
       message: `visitor@stan-os:~$ ${trimmed}`
@@ -248,7 +248,7 @@ export default function TerminalConsole() {
     const newLogsToAppend = [
       inputLog,
       ...outputs.map((out) => ({
-        id: Math.random().toString(),
+        id: createId(),
         time: timeStr,
         category: out.category,
         message: out.message

@@ -1,5 +1,7 @@
 import React from "react";
 import { FiShield, FiUsers, FiExternalLink, FiActivity, FiLock, FiTrendingUp } from "react-icons/fi";
+import CardTitle from "@/components/ui/CardTitle";
+import TagPill from "@/components/ui/TagPill";
 
 interface CapabilityItem {
   title: string;
@@ -114,14 +116,7 @@ export default function ExperienceSection() {
 
                     {/* Information */}
                     <div className="flex flex-col gap-2">
-                      <h3 className="text-base font-semibold text-zinc-800 dark:text-zinc-200 tracking-tight group-hover:text-zinc-955 dark:group-hover:text-white transition-colors flex items-center gap-1.5 flex-wrap">
-                        {item.title}
-                        {item.status && (
-                          <span className="text-[9px] font-mono uppercase bg-amber-100 dark:bg-yellow-950/60 border border-amber-300 dark:border-yellow-500/20 text-amber-800 dark:text-yellow-400 px-1.5 py-0.5 rounded-sm shrink-0">
-                            {item.status}
-                          </span>
-                        )}
-                      </h3>
+                      <CardTitle title={item.title} status={item.status} />
                       <p className="text-zinc-600 dark:text-zinc-400 text-xs sm:text-sm leading-relaxed font-sans">
                         {item.description}
                       </p>
@@ -130,12 +125,7 @@ export default function ExperienceSection() {
                     {/* Tags */}
                     <div className="flex flex-wrap gap-1.5 mt-auto pt-2 border-t border-zinc-100 dark:border-zinc-950">
                       {item.tags.map((tag) => (
-                        <span
-                          key={tag}
-                          className="bg-zinc-100 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-900 text-zinc-600 dark:text-zinc-550 font-mono text-[9px] px-2 py-0.5"
-                        >
-                          {tag}
-                        </span>
+                        <TagPill key={tag}>{tag}</TagPill>
                       ))}
                     </div>
                   </a>

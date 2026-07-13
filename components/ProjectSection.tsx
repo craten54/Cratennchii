@@ -1,5 +1,7 @@
 import React from "react";
 import { FiExternalLink } from "react-icons/fi";
+import CardTitle from "@/components/ui/CardTitle";
+import TagPill from "@/components/ui/TagPill";
 import { FaJava } from "react-icons/fa";
 import { 
   SiPhp, 
@@ -127,14 +129,7 @@ export default function ProjectSection() {
                     {/* Project Info */}
                     <div className="flex flex-col gap-3 w-full">
                       <div className="flex items-center justify-between gap-2">
-                        <h3 className="text-base font-semibold text-zinc-800 dark:text-zinc-200 tracking-tight group-hover:text-zinc-950 dark:group-hover:text-white transition-colors flex items-center gap-1.5 flex-wrap">
-                          {project.title}
-                          {project.status && (
-                            <span className="text-[9px] font-mono uppercase bg-amber-100 dark:bg-yellow-950/60 border border-amber-300 dark:border-yellow-500/20 text-amber-800 dark:text-yellow-400 px-1.5 py-0.5 rounded-sm shrink-0">
-                              {project.status}
-                            </span>
-                          )}
-                        </h3>
+                        <CardTitle title={project.title} status={project.status} />
                         {project.github && (
                           <FiExternalLink className="size-3 text-zinc-400 dark:text-zinc-600 group-hover:text-emerald-500 dark:group-hover:text-emerald-400 transition-colors shrink-0" />
                         )}
@@ -146,12 +141,7 @@ export default function ProjectSection() {
                       {/* Tech Pills */}
                       <div className="flex flex-wrap gap-1.5 pt-1">
                         {project.tech.map((techItem) => (
-                          <span
-                            key={techItem}
-                            className="bg-zinc-100 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-900 text-zinc-600 dark:text-zinc-500 font-mono text-[9px] px-2 py-0.5"
-                          >
-                            {techItem}
-                          </span>
+                          <TagPill key={techItem}>{techItem}</TagPill>
                         ))}
                       </div>
                     </div>

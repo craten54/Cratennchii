@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef } from "react";
+import { scaleCanvasToDpr } from "@/lib/canvas";
 
 interface CyberParticleFieldProps {
   particleCount?: number;
@@ -66,18 +67,13 @@ export default function CyberParticleField({
     // Set titik pusat awal di tengah layar sebelum mouse masuk
     orbitCenterRef.current = { x: width / 2, y: height / 2 };
 
-    const scaleCanvasToDPR = () => {
-      const dpr = window.devicePixelRatio || 1;
+    const resizeCanvas = () => {
       width = window.innerWidth;
       height = window.innerHeight;
-      canvas.width = width * dpr;
-      canvas.height = height * dpr;
-      canvas.style.width = `${width}px`;
-      canvas.style.height = `${height}px`;
-      ctx.scale(dpr, dpr);
+      scaleCanvasToDpr(canvas, ctx, width, height, { setStyleSize: true });
     };
 
-    scaleCanvasToDPR();
+    resizeCanvas();
 
     // Menginisialisasi lintasan orbit Tata Surya yang tersebar proporsional
     const createSpaceParticle = (): Particle => {
@@ -259,7 +255,7 @@ export default function CyberParticleField({
     };
 
     const handleResize = () => {
-      scaleCanvasToDPR();
+      resizeCanvas();
       initializeParticles();
     };
 
