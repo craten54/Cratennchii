@@ -55,7 +55,7 @@ export const SOCIAL_LINKS: SocialLink[] = [
   {
     key: "email",
     label: "EMAIL",
-    href: "mailto:standhric2024@gmail.com",
+    href: "/contact",
     icon: FiMail,
     external: false,
     iconHoverClass: "group-hover:text-amber-500 dark:group-hover:text-amber-400",
