@@ -3,9 +3,8 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 
-// Import modern cyber-themed icons
-import { FiGithub, FiLinkedin, FiInstagram, FiMail } from "react-icons/fi";
-import { FaDiscord } from "react-icons/fa";
+import { SOCIAL_LINKS } from "@/lib/social";
+import { formatInteger, getTimestamp, createId } from "@/lib/utils";
 
 interface TerminalLog {
   id: string;
@@ -13,10 +12,6 @@ interface TerminalLog {
   category: "info" | "warn" | "success" | "critical";
   message: string;
 }
-
-const formatInteger = (num: number): string => {
-  return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
-};
 
 export default function Home() {
   const [logs, setLogs] = useState<TerminalLog[]>([]);
@@ -28,8 +23,7 @@ export default function Home() {
 
   useEffect(() => {
     if (logs.length === 0) {
-      const now = new Date();
-      const timeStr = now.toTimeString().split(" ")[0];
+      const timeStr = getTimestamp();
       setLogs([
         { id: "init-1", time: timeStr, category: "info", message: "System core trace initialized successfully." },
         { id: "init-2", time: timeStr, category: "info", message: "Type 'help' to fetch active environment command console." }
@@ -63,8 +57,7 @@ export default function Home() {
       }
     }, 50);
 
-    const now = new Date();
-    const timeStr = now.toTimeString().split(" ")[0];
+    const timeStr = getTimestamp();
 
     const args = trimmed.split(" ");
     const commandName = args[0].toLowerCase();
@@ -74,7 +67,7 @@ export default function Home() {
         setLogs((prev) => [
           ...prev,
           {
-            id: Math.random().toString(),
+            id: createId(),
             time: timeStr,
             category: "critical",
             message: "⚠️ PROCESS_LOCKED: Gacha spin is already in progress!"
@@ -90,7 +83,7 @@ export default function Home() {
       const intervalTime = 150; // ms
 
       const inputLog: TerminalLog = {
-        id: Math.random().toString(),
+        id: createId(),
         time: timeStr,
         category: "info",
         message: `visitor@stan-os:~$ ${trimmed}`
@@ -100,7 +93,7 @@ export default function Home() {
         ...prev,
         inputLog,
         {
-          id: Math.random().toString(),
+          id: createId(),
           time: timeStr,
           category: "info",
           message: "🪙 Inserting credit... Initializing Slot Machine..."
@@ -120,7 +113,7 @@ export default function Home() {
             ...withoutLast,
             {
               id: "spinning-gacha",
-              time: new Date().toTimeString().split(" ")[0],
+              time: getTimestamp(),
               category: "info",
               message: `🎰 SPINNING: [ ${sym1} ] [ ${sym2} ] [ ${sym3} ]`
             }
@@ -162,8 +155,8 @@ export default function Home() {
             return [
               ...withoutLast,
               {
-                id: Math.random().toString(),
-                time: new Date().toTimeString().split(" ")[0],
+                id: createId(),
+                time: getTimestamp(),
                 category: winCategory,
                 message: winMessage
               }
@@ -183,7 +176,7 @@ export default function Home() {
     }
 
     const inputLog: TerminalLog = {
-      id: Math.random().toString(),
+      id: createId(),
       time: timeStr,
       category: "info",
       message: `visitor@stan-os:~$ ${trimmed}`
@@ -260,7 +253,7 @@ export default function Home() {
     const newLogsToAppend = [
       inputLog,
       ...outputs.map((out) => ({
-        id: Math.random().toString(),
+        id: createId(),
         time: timeStr,
         category: out.category,
         message: out.message
@@ -276,14 +269,6 @@ export default function Home() {
     });
 
     setCommandInput("");
-  };
-
-  const SOCIAL_LINKS = {
-    github: "https://github.com/craten54",
-    linkedin: "https://www.linkedin.com/in/stan-fredheric-tenszchii/",
-    instagram: "https://www.instagram.com/unknown__t_e_n/",
-    email: "mailto:standhric2024@gmail.com",
-    discord: "https://discord.com/users/1439953365294514209"
   };
 
   return (
@@ -308,49 +293,18 @@ export default function Home() {
 
             {/* Social Media Connectors */}
             <div className="flex flex-wrap gap-2.5 items-center pt-1">
-              <a
-                href={SOCIAL_LINKS.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex items-center gap-2 font-mono text-[10px] border border-zinc-200 dark:border-zinc-800 bg-white/40 dark:bg-zinc-950/40 hover:border-emerald-500/50 dark:hover:border-emerald-500/50 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white px-3 py-2 transition-all shadow-sm dark:shadow-none"
-              >
-                <FiGithub className="size-3.5 group-hover:text-emerald-500 dark:group-hover:text-emerald-400 transition-colors" />
-                <span className="tracking-wider">GITHUB</span>
-              </a>
-              <a
-                href={SOCIAL_LINKS.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex items-center gap-2 font-mono text-[10px] border border-zinc-200 dark:border-zinc-800 bg-white/40 dark:bg-zinc-950/40 hover:border-emerald-500/50 dark:hover:border-emerald-500/50 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white px-3 py-2 transition-all shadow-sm dark:shadow-none"
-              >
-                <FiLinkedin className="size-3.5 group-hover:text-cyan-500 dark:group-hover:text-cyan-400 transition-colors" />
-                <span className="tracking-wider">LINKEDIN</span>
-              </a>
-              <a
-                href={SOCIAL_LINKS.instagram}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex items-center gap-2 font-mono text-[10px] border border-zinc-200 dark:border-zinc-800 bg-white/40 dark:bg-zinc-950/40 hover:border-emerald-500/50 dark:hover:border-emerald-500/50 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white px-3 py-2 transition-all shadow-sm dark:shadow-none"
-              >
-                <FiInstagram className="size-3.5 group-hover:text-pink-500 dark:group-hover:text-pink-400 transition-colors" />
-                <span className="tracking-wider">INSTAGRAM</span>
-              </a>
-              <a
-                href={SOCIAL_LINKS.discord}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex items-center gap-2 font-mono text-[10px] border border-zinc-200 dark:border-zinc-800 bg-white/40 dark:bg-zinc-950/40 hover:border-emerald-500/50 dark:hover:border-emerald-500/50 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white px-3 py-2 transition-all shadow-sm dark:shadow-none"
-              >
-                <FaDiscord className="size-3.5 group-hover:text-indigo-500 dark:group-hover:text-indigo-400 transition-colors" />
-                <span className="tracking-wider">DISCORD</span>
-              </a>
-              <a
-                href={SOCIAL_LINKS.email}
-                className="group flex items-center gap-2 font-mono text-[10px] border border-zinc-200 dark:border-zinc-800 bg-white/40 dark:bg-zinc-950/40 hover:border-emerald-500/50 dark:hover:border-emerald-500/50 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white px-3 py-2 transition-all shadow-sm dark:shadow-none"
-              >
-                <FiMail className="size-3.5 group-hover:text-amber-500 dark:group-hover:text-amber-400 transition-colors" />
-                <span className="tracking-wider">EMAIL</span>
-              </a>
+              {SOCIAL_LINKS.map(({ key, label, href, icon: Icon, external, iconHoverClass }) => (
+                <a
+                  key={key}
+                  href={href}
+                  target={external ? "_blank" : undefined}
+                  rel={external ? "noopener noreferrer" : undefined}
+                  className="group flex items-center gap-2 font-mono text-[10px] border border-zinc-200 dark:border-zinc-800 bg-white/40 dark:bg-zinc-950/40 hover:border-emerald-500/50 dark:hover:border-emerald-500/50 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white px-3 py-2 transition-all shadow-sm dark:shadow-none"
+                >
+                  <Icon className={`size-3.5 transition-colors ${iconHoverClass}`} />
+                  <span className="tracking-wider">{label}</span>
+                </a>
+              ))}
             </div>
 
             <div className="flex flex-wrap gap-4 pt-2">
@@ -478,11 +432,17 @@ export default function Home() {
             <div className="pt-3 mt-3 border-t border-zinc-100 dark:border-zinc-900 flex items-center justify-between font-mono text-[10px] text-zinc-400 dark:text-zinc-500">
               <span>QUICK_CONNECT //</span>
               <div className="flex gap-4 text-zinc-600 dark:text-zinc-400">
-                <a href={SOCIAL_LINKS.github} target="_blank" rel="noopener noreferrer" className="hover:text-emerald-500 dark:hover:text-emerald-400 transition-colors"><FiGithub size={13} /></a>
-                <a href={SOCIAL_LINKS.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-cyan-500 dark:hover:text-cyan-400 transition-colors"><FiLinkedin size={13} /></a>
-                <a href={SOCIAL_LINKS.instagram} target="_blank" rel="noopener noreferrer" className="hover:text-pink-500 dark:hover:text-pink-400 transition-colors"><FiInstagram size={13} /></a>
-                <a href={SOCIAL_LINKS.discord} target="_blank" rel="noopener noreferrer" className="hover:text-indigo-500 dark:hover:text-indigo-400 transition-colors"><FaDiscord size={13} /></a>
-                <a href={SOCIAL_LINKS.email} className="hover:text-amber-500 dark:hover:text-amber-400 transition-colors"><FiMail size={13} /></a>
+                {SOCIAL_LINKS.map(({ key, href, icon: Icon, external, footerHoverClass }) => (
+                  <a
+                    key={key}
+                    href={href}
+                    target={external ? "_blank" : undefined}
+                    rel={external ? "noopener noreferrer" : undefined}
+                    className={`${footerHoverClass} transition-colors`}
+                  >
+                    <Icon size={13} />
+                  </a>
+                ))}
               </div>
             </div>
 

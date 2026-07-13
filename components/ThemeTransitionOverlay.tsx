@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef } from "react";
+import { scaleCanvasToDpr } from "@/lib/canvas";
 
 interface ThemeTransitionOverlayProps {
   theme: "dark" | "light"; // Ini merepresentasikan targetTheme
@@ -44,10 +45,7 @@ export default function ThemeTransitionOverlay({
     let width = window.innerWidth;
     let height = window.innerHeight;
 
-    const dpr = window.devicePixelRatio || 1;
-    canvas.width = width * dpr;
-    canvas.height = height * dpr;
-    ctx.scale(dpr, dpr);
+    scaleCanvasToDpr(canvas, ctx, width, height);
 
     // KUNCI WARNA (Snapshot): Kita kunci warnanya dari awal masuk komponen.
     // Ini mencegah warna berubah di tengah jalan saat Next.js berganti tema.
@@ -126,9 +124,7 @@ export default function ThemeTransitionOverlay({
     const handleResize = () => {
       width = window.innerWidth;
       height = window.innerHeight;
-      canvas.width = width * dpr;
-      canvas.height = height * dpr;
-      ctx.scale(dpr, dpr);
+      scaleCanvasToDpr(canvas, ctx, width, height);
     };
     window.addEventListener("resize", handleResize, { passive: true });
 
